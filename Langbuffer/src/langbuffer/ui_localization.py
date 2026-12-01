@@ -43,13 +43,15 @@ Korean | Coreano | Coreano | Coréen
 Simplified Chinese | Chino simplificado | Chinês simplificado | Chinois simplifié
 Content link | Enlace del contenido | Link do conteúdo | Lien du contenu
 Paste a direct YouTube Live or Facebook video link. | Pega el enlace directo a la emisión de YouTube o al video de Facebook. | Cole o link direto da transmissão do YouTube ou do vídeo do Facebook. | Collez le lien direct du direct YouTube ou de la vidéo Facebook.
-YouTube Live, Facebook, X, Twitch or Kick link | Enlace de YouTube Live, Facebook, X, Twitch o Kick | Link do YouTube Live, Facebook, X, Twitch ou Kick | Lien YouTube Live, Facebook, X, Twitch ou Kick
+YouTube Live, Facebook, Rumble, X, Twitch or Kick link | Enlace de YouTube Live, Facebook, Rumble, X, Twitch o Kick | Link do YouTube Live, Facebook, Rumble, X, Twitch ou Kick | Lien YouTube Live, Facebook, Rumble, X, Twitch ou Kick
 This stream has not started yet. | Este directo todavía no comenzó. | Esta transmissão ainda não começou. | Ce direct n’a pas encore commencé.
 This YouTube stream has ended. | Este directo de YouTube terminó. | Esta transmissão do YouTube terminou. | Ce direct YouTube est terminé.
 YouTube support is limited to active live streams. | YouTube admite únicamente directos activos. | O YouTube aceita apenas transmissões ao vivo ativas. | YouTube prend uniquement en charge les directs actifs.
 This content requires a login. Use a public link. | Este contenido requiere iniciar sesión. Usa un enlace público. | Este conteúdo exige login. Use um link público. | Ce contenu nécessite une connexion. Utilisez un lien public.
 The YouTube JavaScript runtime is missing. | Falta el runtime JavaScript de YouTube. | Falta o runtime JavaScript do YouTube. | Le runtime JavaScript de YouTube est absent.
 The YouTube EJS package is missing or incompatible. | El paquete EJS de YouTube falta o es incompatible. | O pacote EJS do YouTube está ausente ou é incompatível. | Le paquet EJS de YouTube est absent ou incompatible.
+Paste a direct Rumble video or live link. | Pega el enlace directo a un video o directo de Rumble. | Cole o link direto de um vídeo ou transmissão do Rumble. | Collez le lien direct d’une vidéo ou d’un direct Rumble.
+Rumble live or video state could not be verified. | No se pudo verificar si el contenido de Rumble es un directo o un video. | Não foi possível verificar se o conteúdo do Rumble é ao vivo ou um vídeo. | Impossible de vérifier si le contenu Rumble est un direct ou une vidéo.
 Facebook live or video state could not be verified. | No se pudo verificar si el contenido de Facebook es un directo o un video. | Não foi possível verificar se o conteúdo do Facebook é ao vivo ou um vídeo. | Impossible de vérifier si le contenu Facebook est un direct ou une vidéo.
 The stream did not publish new segments during verification. | El directo no publicó segmentos nuevos durante la comprobación. | A transmissão não publicou novos segmentos durante a verificação. | Le direct n’a pas publié de nouveaux segments pendant la vérification.
 The audio and video tracks could not be aligned. | No se pudieron alinear las pistas de audio y video. | Não foi possível alinhar as faixas de áudio e vídeo. | Impossible d’aligner les pistes audio et vidéo.

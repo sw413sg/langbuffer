@@ -38,7 +38,7 @@ class StreamBridge:
     def __init__(self, delay, seconds, source, ahead=None, clock=None, content_url=None,
                  playlist_source=None, start_position=None, with_preview=False):
         self.delay, self.seconds, self.source = delay, seconds, source
-        self.content_url = normalize_content_url(content_url) if source in {'x', 'twitch', 'kick', 'youtube', 'facebook'} else None
+        self.content_url = normalize_content_url(content_url) if source in {'x', 'twitch', 'kick', 'youtube', 'facebook', 'rumble'} else None
         self.ahead = ahead
         self.playlist_source = playlist_source
         self.owns_playlist = False
@@ -135,7 +135,7 @@ class StreamBridge:
 
     def produce(self):
         try:
-            if self.source in {'x', 'twitch', 'kick', 'youtube', 'facebook'}:
+            if self.source in {'x', 'twitch', 'kick', 'youtube', 'facebook', 'rumble'}:
                 if self.source == 'twitch' and self.start_position is not None:
                     raise ValueError('invalid_seek_position')
                 if self.playlist_source is None:

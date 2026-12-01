@@ -8,11 +8,31 @@ FB_ID = r"[0-9]{1,30}"
 YT_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com"}
 FB_HOSTS = {"facebook.com", "www.facebook.com", "m.facebook.com",
             "web.facebook.com"}
+RUMBLE_HOSTS = {"rumble.com", "www.rumble.com", "m.rumble.com"}
+RUMBLE_ID = r"v[0-9a-z]{1,16}"
+# Páginas de Rumble que también empiezan por "v" y no son un video.
+RUMBLE_PAGES = {"videos", "video", "vod"}
 
 
 def _single(query, name):
     values = query.get(name, ())
     return values[0] if len(values) == 1 else ""
+
+
+def rumble_ref(path):
+    """Página de video (/v7j6nhc-titulo.html) o reproductor embebido (/embed/v6xyz)."""
+    match = re.fullmatch(r"/embed/(?:[0-9a-z]+\.)?(" + RUMBLE_ID + ")", path,
+                         re.IGNORECASE)
+    if match:
+        identifier = match[1].lower()
+        return SourceRef(Platform.RUMBLE, identifier,
+                         "https://rumble.com/embed/" + identifier + "/")
+    match = re.fullmatch(r"/(" + RUMBLE_ID + r")(?:-[A-Za-z0-9._~%-]{0,300})?(?:\.html)?",
+                         path, re.IGNORECASE)
+    if not match or match[1].lower() in RUMBLE_PAGES:
+        raise SourceError("rumble_direct_video_link_required")
+    # Rumble resuelve el video desde la página; conservar la ruta tal cual.
+    return SourceRef(Platform.RUMBLE, match[1].lower(), "https://rumble.com" + path)
 
 
 def normalize_url(raw: str) -> SourceRef:
@@ -57,6 +77,8 @@ def normalize_url(raw: str) -> SourceRef:
             raise SourceError("facebook_direct_video_link_required")
         return SourceRef(Platform.FACEBOOK, identifier,
                          "https://www.facebook.com/watch/?v=" + identifier)
+    if host in RUMBLE_HOSTS:
+        return rumble_ref(path)
     if host in {"fb.watch", "www.fb.watch"}:
         raise SourceError("facebook_direct_video_link_required")
     raise SourceError("unsupported_source_host")

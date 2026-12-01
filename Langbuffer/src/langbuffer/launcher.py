@@ -69,7 +69,7 @@ class Launcher(QWidget):
         self.session_form = form
         self.content_url = QLineEdit()
         self.content_url.setMaxLength(2048)
-        self.content_url.setPlaceholderText('YouTube Live, Facebook, X, Twitch or Kick link')
+        self.content_url.setPlaceholderText('YouTube Live, Facebook, Rumble, X, Twitch or Kick link')
         self.content_url.setToolTip('El enlace puede editarse durante la reproducción. Pulsa Reiniciar para aplicarlo.')
         form.addRow('Enlace del contenido', self.content_url)
         self.source = QComboBox()
@@ -367,6 +367,8 @@ class Launcher(QWidget):
             'source_javascript_runtime_missing': 'The YouTube JavaScript runtime is missing.',
             'source_ejs_unavailable': 'The YouTube EJS package is missing or incompatible.',
             'source_facebook_state_unverified': 'Facebook live or video state could not be verified.',
+            'rumble_direct_video_link_required': 'Paste a direct Rumble video or live link.',
+            'source_rumble_state_unverified': 'Rumble live or video state could not be verified.',
             'source_live_state_unknown': 'The stream did not publish new segments during verification.',
             'source_paired_clock_unverified': 'The audio and video tracks could not be aligned.',
             'source_paired_codec_unsupported': 'These separate audio/video tracks are not supported.',

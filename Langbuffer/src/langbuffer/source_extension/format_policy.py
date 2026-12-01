@@ -67,7 +67,7 @@ def select_candidate(source, kind, info, quality=Quality()):
             continue
         if protocol in {"m3u8", "m3u8_native"}:
             route = Transport.HLS
-        elif (source.platform is Platform.FACEBOOK and kind is Kind.VIDEO
+        elif (source.platform in (Platform.FACEBOOK, Platform.RUMBLE) and kind is Kind.VIDEO
               and protocol in {"http", "https"} and item.get("ext") == "mp4"):
             route = Transport.MP4
         else:
