@@ -39,7 +39,7 @@ The first public package targets Windows x64. It has been checked after extracti
 
 ## What it does
 
-- Plays supported public streams from X, Twitch, Kick, and active YouTube live links, plus compatible public Facebook video links.
+- Plays supported public streams from X, Twitch, Kick, and active YouTube live links, plus compatible public Facebook and Rumble video links.
 - Offers configurable playback delay, local speech recognition and translation, and subtitles synchronized to the delayed playback.
 - Supports nine input and output languages through downloadable local packages. English recognition and English-to-Spanish translation are included in the portable download.
 - Provides quality selection, pause, volume, subtitle appearance, a manual timing offset, and remote DVR where the source provides it.

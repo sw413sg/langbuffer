@@ -8,6 +8,7 @@ from threading import Event
 class Platform(str, Enum):
     YOUTUBE = "youtube"
     FACEBOOK = "facebook"
+    RUMBLE = "rumble"
 
 
 class Kind(str, Enum):

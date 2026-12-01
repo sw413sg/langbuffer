@@ -14,6 +14,7 @@ Paste a supported public link, choose input and output languages in **Language**
 - **Twitch and Kick:** public channel links. Twitch ad handling waits for marked content to return, up to 360 seconds; it cannot recover content replaced by ads.
 - **YouTube:** active live links in `youtube.com/watch?v=ID`, `youtube.com/live/ID`, or `youtu.be/ID` form. Recorded videos, scheduled streams, and playlists are outside the current scope.
 - **Facebook:** direct public `facebook.com/watch/?v=ID`, `facebook.com/watch/live/?v=ID`, `facebook.com/video.php?v=ID`, and `facebook.com/PAGE/videos/ID` links when the source offers compatible HLS or range-capable MP4. Short `fb.watch` links, private content, and DASH-only sources are unsupported. Facebook playback has synthetic coverage but has not been tested with a real user-provided link.
+- **Rumble:** public video pages such as `rumble.com/v7j6nhc-title.html` and embed links such as `rumble.com/embed/v6abcde/`. Live streams play from a growing HLS playlist; finished videos and past streams play from HLS or range-capable MP4. Channel, search, and listing pages are unsupported, and scheduled streams report that they have not started. Rumble support has synthetic coverage against the `yt-dlp` extractor but has not been tested with a real link.
 
 Source availability and formats can change. Playback is not guaranteed for every public link or indefinitely.
 
@@ -44,7 +45,7 @@ Two windows may run at once and use different sources. Package operations coordi
 
 Recognition timing is estimated, so perfect subtitle synchronization is not promised. Under load, the app may skip a subtitle block to keep video moving; metrics count those drops. Isolated recognition and translation errors are contained, while repeated or startup failures end the session.
 
-The YouTube and Facebook resolvers run in cancelable child processes. YouTube uses the bundled Node.js and `yt-dlp-ejs`; no system Node.js installation is required. Temporary media URLs are not written to metrics. A short real YouTube sample was checked; Facebook media playback was checked synthetically.
+The YouTube, Facebook, and Rumble resolvers run in cancelable child processes. YouTube uses the bundled Node.js and `yt-dlp-ejs`; no system Node.js installation is required. Temporary media URLs are not written to metrics. A short real YouTube sample was checked; Facebook media playback was checked synthetically.
 
 ## Verify and develop
 

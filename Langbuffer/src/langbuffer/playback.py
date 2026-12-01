@@ -62,7 +62,7 @@ class LocalPlayback(QObject):
             return False
         url = content_url(url)
         kind = content_kind(url)
-        if kind not in {'broadcast', 'twitch_live', 'kick_live', 'youtube_live', 'facebook'}:
+        if kind not in {'broadcast', 'twitch_live', 'kick_live', 'youtube_live', 'facebook', 'rumble'}:
             raise ValueError('unsupported_source')
         if not 1 <= delay <= 30:
             raise ValueError('invalid_delay')
@@ -157,7 +157,7 @@ class LocalPlayback(QObject):
         self.resolved_source = None
         self.resolver_stop = threading.Event()
         self.resolver_thread = None
-        if self.platform in {'youtube', 'facebook'}:
+        if self.platform in {'youtube', 'facebook', 'rumble'}:
             generation, quality, cancel = self.generation, self.quality, self.resolver_stop
             def resolve_source():
                 try:

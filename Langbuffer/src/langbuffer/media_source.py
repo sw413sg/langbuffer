@@ -52,7 +52,8 @@ def content_url(value):
     from urllib.parse import urlsplit
     if (urlsplit(value).hostname or '').lower() in {
             'youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be',
-            'facebook.com', 'www.facebook.com', 'm.facebook.com', 'web.facebook.com', 'fb.watch'}:
+            'facebook.com', 'www.facebook.com', 'm.facebook.com', 'web.facebook.com', 'fb.watch',
+            'rumble.com', 'www.rumble.com', 'm.rumble.com'}:
         from .source_extension.registry import normalize_url
         source = normalize_url(value)
         if source.platform.value == 'facebook' and '/watch/live' in urlsplit(value).path:
@@ -67,7 +68,7 @@ def content_url(value):
     try:
         return x_content_url(value)
     except ValueError:
-        raise ValueError('Pega un directo de Kick/Twitch o una retransmisión/publicación con video de X.') from None
+        raise ValueError('Pega un directo de Kick/Twitch, un video de Rumble o una retransmisión/publicación con video de X.') from None
 
 
 def content_kind(value):
@@ -76,6 +77,8 @@ def content_kind(value):
         return 'youtube_live'
     if selected.startswith('https://www.facebook.com/'):
         return 'facebook'
+    if selected.startswith('https://rumble.com/'):
+        return 'rumble'
     if _TWITCH.fullmatch(selected):
         return 'twitch_live'
     if _KICK.fullmatch(selected):
@@ -86,4 +89,5 @@ def content_kind(value):
 def content_platform(value):
     kind = content_kind(value)
     return {'twitch_live': 'twitch', 'kick_live': 'kick',
-            'youtube_live': 'youtube', 'facebook': 'facebook'}.get(kind, 'x')
+            'youtube_live': 'youtube', 'facebook': 'facebook',
+            'rumble': 'rumble'}.get(kind, 'x')

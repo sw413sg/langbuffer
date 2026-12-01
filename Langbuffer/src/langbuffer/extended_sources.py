@@ -1,4 +1,4 @@
-"""YouTube Live/Facebook resolution and preflight in a cancelable child process."""
+"""YouTube Live/Facebook/Rumble resolution and preflight in a cancelable child process."""
 import io
 import json
 import os
@@ -11,7 +11,7 @@ from uuid import uuid4
 
 from .source_extension.registry import normalize_url
 from .source_extension.contracts import Kind, Platform, Quality, StateEvidence
-from .source_extension.adapters import YouTubeLiveAdapter, FacebookAdapter, validate_identity
+from .source_extension.adapters import YouTubeLiveAdapter, RumbleAdapter, evidence_adapter, validate_identity
 from .source_extension.format_policy import select_candidate
 from .seekable_hls import read_window
 from .range_media import bounded_get, RangeSource, RangeReader, inspect_av
@@ -22,6 +22,7 @@ ERRORS = {
     'youtube_vod_out_of_scope', 'live_state_unknown', 'live_state_conflict',
     'source_login_required', 'source_access_restricted', 'source_unavailable',
     'javascript_runtime_missing', 'ejs_unavailable', 'facebook_state_unverified',
+    'rumble_state_unverified',
     'single_content_required', 'content_identity_changed', 'drm_unsupported',
     'no_supported_combined_format', 'dash_transport_unimplemented',
     'separate_tracks_unimplemented', 'quality_unavailable', 'finite_duration_unverified',
@@ -76,7 +77,8 @@ def _extract(url):
         raise ValueError('source_unavailable') from None
 
 
-def inspect_hls(candidate, *, require_live=False, fetch=bounded_get, wait=time.sleep):
+def inspect_hls(candidate, *, require_live=False, fetch=bounded_get, wait=time.sleep,
+                unverified='facebook_state_unverified'):
     headers = dict(candidate.headers)
     payload, base = fetch(candidate.media_url, headers, 2*1024*1024)
     current = read_window(payload.decode('utf-8-sig'), base)
@@ -99,7 +101,7 @@ def inspect_hls(candidate, *, require_live=False, fetch=bounded_get, wait=time.s
             if current.end > initial_end:
                 break
         else:
-            raise ValueError('facebook_state_unverified' if not require_live else 'live_state_unknown')
+            raise ValueError(unverified if not require_live else 'live_state_unknown')
     entry = current.select()
     if entry.error:
         raise ValueError(entry.error)
@@ -152,12 +154,14 @@ def resolve_metadata(url, info, height=0, fps=0):
         candidate = plan.candidate
         kind, observed = inspect_hls(candidate, require_live=True)
     else:
+        if source.platform is Platform.RUMBLE:
+            RumbleAdapter.validate_state(info)
         # Prefer HLS when offered. MP4 is a finite video route, never a live fallback.
         hls = [f for f in info.get('formats', ()) if f.get('protocol') in ('m3u8', 'm3u8_native')
                and f.get('vcodec') != 'none' and f.get('acodec') != 'none']
         if hls:
             candidate, _ = select_candidate(source, Kind.LIVE, dict(info, formats=hls), quality)
-            kind, observed = inspect_hls(candidate)
+            kind, observed = inspect_hls(candidate, unverified=source.platform.value+'_state_unverified')
         else:
             if '/watch/live/' in url or info.get('is_live') is True:
                 raise ValueError('no_supported_combined_format')
@@ -181,7 +185,8 @@ def resolve_metadata(url, info, height=0, fps=0):
                                  'hls_growing' if kind is Kind.LIVE else 'finite_vod', request_id)
         # Keep the transport just inspected, rather than switching HLS to MP4.
         enriched['formats'] = [f for f in enriched['formats'] if f.get('url') == candidate.media_url]
-        plan = FacebookAdapter().plan(source, enriched, quality, evidence=evidence, request_id=request_id)
+        plan = evidence_adapter(source.platform).plan(source, enriched, quality, evidence=evidence,
+                                                      request_id=request_id)
     selected = plan.candidate
     if selected.media_url != candidate.media_url:
         raise ValueError('quality_unavailable')

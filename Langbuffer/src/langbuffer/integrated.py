@@ -85,7 +85,7 @@ class MemorySettings:
 def validate_local_start(panel):
     try:
         url = content_url(panel.content_url.text())
-        if content_kind(url) not in {'broadcast', 'twitch_live', 'kick_live', 'youtube_live', 'facebook'}:
+        if content_kind(url) not in {'broadcast', 'twitch_live', 'kick_live', 'youtube_live', 'facebook', 'rumble'}:
             raise ValueError('Langbuffer supports X broadcasts and Twitch/Kick channels.')
         languages = panel.controller.window.languages
         if languages.busy or not languages.ready():

@@ -121,7 +121,7 @@ def main():
     from pathlib import Path
     try:
         url = content_url(sys.argv[1])
-        if content_kind(url) in {'youtube_live', 'facebook'}:
+        if content_kind(url) in {'youtube_live', 'facebook', 'rumble'}:
             from .extended_sources import resolve, isolate_worker
             isolate_worker()
             selected = resolve(url)
