@@ -149,6 +149,30 @@ def main():
                     engine.finish()
                     until(lambda: not engine.running)
                 assert not results[-1]['errors'] and not results[-1]['cleanup_errors']
+                # Video finito por HLS (ENDLIST): Rumble/Facebook sin MP4 deben
+                # permitir adelantar igual que un archivo, no como un directo.
+                selected.update(media_kind='video', duration=40)
+                def finite(url, headers, limit):
+                    if url == selected['url']:
+                        text = '#EXTM3U\n#EXT-X-TARGETDURATION:2\n#EXT-X-MEDIA-SEQUENCE:0\n'
+                        text += ''.join(f'#EXTINF:2,\n{i}.ts\n' for i in range(20))
+                        return (text+'#EXT-X-ENDLIST\n').encode(), 'https://synthetic.invalid/list'
+                    index = int(url.rsplit('/', 1)[1].split('.')[0])
+                    return synthetic(2, offset=index*2, height=180)[0].data, url
+                with patch.object(transport, 'fetch_bounded', side_effect=finite):
+                    assert engine.start('https://rumble.com/v7j6nhc-whiplash-announcement.html', 10,
+                                        asr_model='small.en')
+                    until(lambda: engine.playing and engine.metrics['video_frames'] >= 8)
+                    assert not engine.direct_file and engine.playlist_seekable()
+                    until(lambda: window._timeline_active and window.seek_available())
+                    generation = engine.generation
+                    assert engine.request_seek(13)
+                    until(lambda: engine.generation == generation+1 and engine.playing
+                          and engine.metrics['video_frames'] >= 8)
+                    assert engine.bridge.source_origin == 12 and engine.media_position() >= 12
+                    engine.finish()
+                    until(lambda: not engine.running)
+                assert not results[-1]['errors'] and not results[-1]['cleanup_errors']
                 entered = threading.Event()
                 def blocked(url, height, fps, cancel):
                     entered.set()

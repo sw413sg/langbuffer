@@ -62,3 +62,7 @@ The script writes the archive and its SHA-256 checksum to `dist/`. It omits loca
 To work from a source clone, install Python 3.12 x64 and `Langbuffer/requirements-lock.txt`. From `Langbuffer/`, set `PYTHONPATH=src` before running `python -m langbuffer`; install the needed models in the app's Language manager. The package catalog pins download revisions and checksums.
 
 - [Usage, dependencies, and verification](Langbuffer/README.md)
+
+## Credits
+
+Written by GPT Astra 6.1 in September 2026 and updated for Rumble by Claude Code in December 2026.
