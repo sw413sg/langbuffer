@@ -20,7 +20,7 @@ Source availability and formats can change. Playback is not guaranteed for every
 
 ## Controls and languages
 
-The settings menu includes playback quality, volume and mute, pause, restart, fullscreen, window frame, subtitle appearance, and a manual subtitle timing offset. X and Kick expose remote DVR where the source offers history. Seeking starts a new delay countdown; the latest seek wins if several are made during preparation.
+The settings menu includes playback quality, volume and mute, pause, restart, fullscreen, window frame, subtitle appearance, and a manual subtitle timing offset. X and Kick expose remote DVR where the source offers history. Finished Facebook and Rumble videos can also be seeked, whether they play from MP4 or HLS. Seeking starts a new delay countdown; the latest seek wins if several are made during preparation.
 
 You can change the input language, output language, and recognition model during playback. If all required packages are already installed, playback restarts its delay from the current position on X/Kick or from the available live segment on sources without DVR. If a package is missing, download it from **Language**; the change applies when installation finishes. Packages cannot be removed while a session is active.
 

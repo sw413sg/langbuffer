@@ -260,7 +260,7 @@ class LocalPlayback(QObject):
         position = None
         if self.direct_file:
             position = self.media_position()
-        if self.platform in {'x', 'kick'} and self.playlist is not None and self.playlist.snapshot is not None:
+        if self.playlist_seekable():
             try:
                 position = self.playlist.snapshot.select(self.media_position()).start
             except ValueError:
@@ -283,6 +283,17 @@ class LocalPlayback(QObject):
                 return snapshot.start
         return self.media_position()
 
+    def playlist_seekable(self):
+        """HLS con historial: DVR de X/Kick, o un video finito (ENDLIST) de Facebook/Rumble.
+
+        Un directo de YouTube/Facebook/Rumble sigue sin aceptar posiciones.
+        """
+        snapshot = getattr(self.playlist, 'snapshot', None)
+        if snapshot is None:
+            return False
+        return (self.platform in {'x', 'kick'}
+                or self.platform in {'facebook', 'rumble'} and not snapshot.live)
+
     def source_details(self):
         return (self.bridge.details if self.direct_file and self.bridge is not None
                 else self.playlist.details if self.playlist is not None else {})
@@ -297,8 +308,7 @@ class LocalPlayback(QObject):
                     or not 0 <= position < self.bridge.duration):
                 return False
             return self.retarget_or_transition('seek', position)
-        if (self.platform not in {'x', 'kick'} or self.playlist is None
-                or self.playlist.snapshot is None):
+        if not self.playlist_seekable():
             return False
         try:
             if position != 'live':
@@ -338,7 +348,7 @@ class LocalPlayback(QObject):
                     else self.media_position())
         if self.direct_file:
             position = min(position or 0, self.bridge.duration - .001)
-        elif self.platform in {'x', 'kick'} and self.playlist is not None and self.playlist.snapshot is not None:
+        elif self.playlist_seekable():
             if position is not None and position != 'live':
                 try:
                     position = self.playlist.snapshot.select(position).start
@@ -580,7 +590,7 @@ class LocalPlayback(QObject):
                 self.metrics['actual_quality'] = actual
                 self.quality_changed.emit(details.get('qualities') or details.get('resolutions') or [],
                                           self.quality, actual)
-            if self.platform in {'x', 'kick'} and self.playlist.snapshot is not None:
+            if LocalPlayback.playlist_seekable(self):
                 if time.monotonic() >= self.history_at:
                     self.history_at = time.monotonic()+.2
                     self.history_changed.emit(self.playlist.snapshot,

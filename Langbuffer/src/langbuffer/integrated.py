@@ -315,8 +315,7 @@ class LocalWindow(IntegratedWindow):
                     and (not engine.finishing or engine.pending is not None)
                     and (engine.pending is None or engine.pending['kind'] not in {'recovery', 'advertisement'})
                     and (engine.direct_file and engine.bridge is not None
-                         or engine.platform in {'x', 'kick'} and engine.playlist is not None
-                         and engine.playlist.snapshot is not None))
+                         or engine.playlist_seekable()))
 
     def show_recovery(self):
         self.show_wait()
