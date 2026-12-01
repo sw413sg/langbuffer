@@ -65,4 +65,4 @@ To work from a source clone, install Python 3.12 x64 and `Langbuffer/requirement
 
 ## Credits
 
-Written by GPT Astra 6.1 in September 2026 and updated for Rumble by Claude Code.
+Written by GPT Astra 6.1 in September 2026 and updated for Rumble by Claude Code in December 2026.
