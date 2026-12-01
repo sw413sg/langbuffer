@@ -61,4 +61,6 @@ The script writes the archive and its SHA-256 checksum to `dist/`. It omits loca
 
 To work from a source clone, install Python 3.12 x64 and `Langbuffer/requirements-lock.txt`. From `Langbuffer/`, set `PYTHONPATH=src` before running `python -m langbuffer`; install the needed models in the app's Language manager. The package catalog pins download revisions and checksums.
 
+To update an existing git clone on Windows, double-click `Actualizar Langbuffer.cmd` in the repository root. It fetches from GitHub and fast-forwards only when no tracked file has local changes; ignored folders such as `runtime/` and `data/` are never touched.
+
 - [Usage, dependencies, and verification](Langbuffer/README.md)
